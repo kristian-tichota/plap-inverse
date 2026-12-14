@@ -1,0 +1,26 @@
+[package]
+name = "plap"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+description = "Method-of-lines CVODE solver for the 1-D parabolic p(x)-Laplacian"
+
+[dependencies]
+sundials-sys = { version = "0.6.2", default-features = false, features = ["cvode", "build_libraries", "static_libraries"] }
+rayon = "1.12"
+
+[build-dependencies]
+cc = "1"
+
+[workspace]
+members = ["python"]
+
+[profile.release]
+codegen-units = 1
+lto = "fat"
+
+[profile.dev]
+opt-level = 2
+
+[profile.dev.package."*"]
+opt-level = 3

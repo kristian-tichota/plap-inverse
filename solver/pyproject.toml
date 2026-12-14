@@ -1,0 +1,27 @@
+[project]
+name = "plap"
+version = "0.1.0"
+license = "AGPL-3.0-only"
+description = "CVODE solver for the 1-D parabolic p(x)-Laplacian"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[tool.maturin]
+manifest-path = "python/Cargo.toml"
+module-name = "plap"
+features = ["pyo3/extension-module"]
+
+[tool.uv]
+cache-keys = [
+    { file = "pyproject.toml" }, { file = "Cargo.toml" }, { file = "Cargo.lock" },
+    { file = "build.rs" },
+    { file = "src/**/*.rs" }, { file = "src/**/*.c" },
+    { file = "python/Cargo.toml" }, { file = "python/src/**/*.rs" },
+]
