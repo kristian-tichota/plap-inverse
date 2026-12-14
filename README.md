@@ -1,25 +1,21 @@
 # Estimating the exponent in slow diffusion
 
-Suppose we have a horizontal tube filled with several porous materials. We know
-the positions of a few sensors and have measured the hydraulic head at these
-positions. To what extent can we recover the properties of the material, the
-boundary value and the time elapsed since the start of the experiment?
+We estimate the exponent $p(x)$, the boundary value $h$ and the elapsed
+time $t$ from a few noisy measurements of the hydraulic head $u$ in a
+horizontal tube filled with porous material.
 
-We consider the one-dimensional problem
+For $x\in(0,1)$ and $t>0$ we consider the equation
 
 $$
-u_t = \bigl(|u_x|^{p(x)-2}u_x\bigr)_x, \qquad 0<x<1, \quad t>0,
+u_t = \left(\lvert u_x\rvert^{p(x)-2}u_x\right)_x
 $$
 
-with $u(t,0)=h>0$, $u(t,1)=0$ and $u(0,x)=0$ in the interior. We allow
-$p(x)>2$ to have jumps. In the example of the tube, a jump may correspond
-to a change of material.
+with $u(t,0)=h>0$, $u(t,1)=0$ and $u(0,x)=0$ in the interior.
+We assume $p(x)>2$. A jump in $p(x)$ may correspond to a change of material.
 
-Given $p(x)$ and $h$, we can solve the forward problem numerically. Repeating
-this computation for each candidate exponent is expensive. We therefore
-simulate the measurements in advance and train a transformer to approximate
-the posterior distribution of the unknowns. Once trained, the network can
-estimate them from a new set of readings in a single evaluation.
+To avoid solving the forward problem for each candidate exponent, we train
+a transformer on simulated measurements. Given new readings, it approximates
+the posterior distributions in a single evaluation.
 
 ![The true exponent, the network estimate with its 90% intervals and the simulated measurements in the playground](docs/playground.png)
 
